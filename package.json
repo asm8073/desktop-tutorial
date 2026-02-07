@@ -1,0 +1,16 @@
+{
+  "name": "desktop-tutorial",
+  "version": "1.0.0",
+  "description": "Node.js + MySQL web application with user management and item CRUD",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "ejs": "^3.1.10",
+    "express": "^4.21.0",
+    "express-session": "^1.18.0",
+    "mysql2": "^3.11.0"
+  }
+}

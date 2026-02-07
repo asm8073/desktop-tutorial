@@ -1,0 +1,16 @@
+<%- include('header') %>
+
+<div class="card">
+  <h1>Welcome to Desktop Tutorial</h1>
+  <p>A simple item management application.</p>
+  <p style="margin-top: 1rem;">
+    <% if (user) { %>
+      <a href="/items" class="btn btn-primary">Go to My Items</a>
+    <% } else { %>
+      <a href="/register" class="btn btn-primary">Get Started</a>
+      <a href="/login" class="btn btn-secondary">Login</a>
+    <% } %>
+  </p>
+</div>
+
+<%- include('footer') %>

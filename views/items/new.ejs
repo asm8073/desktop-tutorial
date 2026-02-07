@@ -1,0 +1,22 @@
+<%- include('../header') %>
+
+<div class="card">
+  <h2>New Item</h2>
+  <% if (error) { %>
+    <p class="error"><%= error %></p>
+  <% } %>
+  <form method="POST" action="/items">
+    <div class="form-group">
+      <label for="title">Title</label>
+      <input type="text" id="title" name="title" required>
+    </div>
+    <div class="form-group">
+      <label for="description">Description</label>
+      <textarea id="description" name="description"></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Create</button>
+    <a href="/items" class="btn btn-secondary">Cancel</a>
+  </form>
+</div>
+
+<%- include('../footer') %>

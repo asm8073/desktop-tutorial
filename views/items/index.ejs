@@ -1,0 +1,28 @@
+<%- include('../header') %>
+
+<div class="page-header">
+  <h2>My Items</h2>
+  <a href="/items/new" class="btn btn-primary">New Item</a>
+</div>
+
+<% if (items.length === 0) { %>
+  <div class="card">
+    <p>No items yet. <a href="/items/new">Create your first item</a>.</p>
+  </div>
+<% } else { %>
+  <% items.forEach(function(item) { %>
+    <div class="card">
+      <h3><%= item.title %></h3>
+      <p><%= item.description || '' %></p>
+      <small style="color:#999;">Updated: <%= new Date(item.updated_at).toLocaleString() %></small>
+      <div class="actions" style="margin-top:0.5rem;">
+        <a href="/items/<%= item.id %>/edit" class="btn btn-secondary">Edit</a>
+        <form method="POST" action="/items/<%= item.id %>/delete" onsubmit="return confirm('Delete this item?')">
+          <button type="submit" class="btn btn-danger">Delete</button>
+        </form>
+      </div>
+    </div>
+  <% }); %>
+<% } %>
+
+<%- include('../footer') %>
